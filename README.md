@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/images/shodh_hero_banner.png" alt="SHODH — Smart Habitat Obstacle & Data Harvester" width="100%" />
+  <img src="assets/images/shodh_hero_banner.png" alt="SHODH — Smart Habitat Observation & Data Harvester" width="100%" />
 </p>
 
 <p align="center">
@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/License-MIT-ffd000?style=for-the-badge" alt="License"/>
 </p>
 
-# SHODH — Smart Habitat Obstacle & Data Harvester
+# SHODH — Smart Habitat Observation & Data Harvester
 
 **SHODH** is an autonomous 4WD field-exploration and environmental-harvesting rover built on a **split-brain Raspberry Pi 5 + Arduino Uno R3** architecture. It fuses real-time **MobileNet-SSD** deep learning, **CIE LAB** pothole/floor-anomaly segmentation, and **Sobel edge-texture detection** onto a calibrated bird's-eye 2D map, plans collision-free **A\*** paths around **`32 px` safety clearance fields**, and streams live video and telemetry to a **Neon AI Mission Control** dashboard deployable on **Vercel**.
 
@@ -57,7 +57,7 @@ See **[docs/CIRCUIT_CONNECTIONS.md](docs/CIRCUIT_CONNECTIONS.md)** for the compl
 ## Repository Structure
 
 ```text
-shodh-rover/
+SHODH-smart-habitat-observation-and-data-harvester/
 ├── .github/                  # GitHub Actions CI + Issue/PR templates
 ├── arduino/
 │   ├── rover_uno/            # Production Arduino Uno R3 firmware (.ino)
@@ -94,8 +94,8 @@ shodh-rover/
 
 ### 2. Deploy on Raspberry Pi 5 (Headless Auto-Boot)
 ```bash
-git clone https://github.com/murarisahu007/shodh-rover.git
-cd shodh-rover
+git clone https://github.com/murarisahu007/SHODH-smart-habitat-observation-and-data-harvester.git
+cd SHODH-smart-habitat-observation-and-data-harvester
 chmod +x scripts/setup_pi5.sh
 ./scripts/setup_pi5.sh
 ```

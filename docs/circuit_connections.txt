@@ -1,5 +1,5 @@
 ================================================================================
-SHODH — SMART HABITAT OBSTACLE AND DATA HARVESTER
+SHODH — SMART HABITAT OBSERVATION & DATA HARVESTER
 COMPLETE HARDWARE CIRCUIT & PIN CONNECTION REFERENCE
 ================================================================================
 

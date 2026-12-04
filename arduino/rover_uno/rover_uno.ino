@@ -1,5 +1,5 @@
 /*
- * SHODH — Smart Habitat Obstacle and Data Harvester
+ * SHODH — Smart Habitat Observation & Data Harvester
  * Arduino Uno Embedded Motor, Sensor & 4-DOF Arm Firmware
  * Serial Protocol: 115200 baud
  * Required Library: Adafruit PWM Servo Driver Library
