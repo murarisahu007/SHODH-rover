@@ -1,0 +1,47 @@
+================================================================================
+SHODH — SMART HABITAT OBSTACLE AND DATA HARVESTER
+COMPLETE DATASET, MODEL WEIGHTS & WEBSITE SOURCE REGISTRY
+================================================================================
+
+1. ACTIVE PRETRAINED DETECTION MODEL & DIRECT DOWNLOAD WEBSITES
+--------------------------------------------------------------------------------
+Model Architecture : MobileNet-SSD (Caffe DNN, 300x300 input, mAP = 0.727 on VOC0712)
+Pretraining Data   : MS COCO (backbone pretraining) + PASCAL VOC 2007 & 2012
+
+- Primary GitHub Repository:
+  https://github.com/chuanqi305/MobileNet-SSD
+- Prototxt:
+  https://raw.githubusercontent.com/chuanqi305/MobileNet-SSD/master/voc/MobileNetSSD_deploy.prototxt
+- Caffemodel Weights:
+  https://huggingface.co/spaces/Imran606/cds/resolve/main/MobileNetSSD_deploy.caffemodel
+
+2. BENCHMARK DATASETS FOR OBSTACLE, POTHOLE & ROVER TERRAIN TRAINING
+--------------------------------------------------------------------------------
+[A] PASCAL VOC 2007 & 2012 (21,503 Images)
+    http://host.robots.ox.ac.uk/pascal/VOC/
+[B] RDD2022 Multi-National Road Damage & Pothole Dataset (47,420 Images)
+    https://github.com/sekilab/RoadDamageDetector
+    https://crddc2022.sekilab.global/
+[C] Pothole Detection Dataset (Kaggle)
+    https://www.kaggle.com/datasets/atulyakumar98/pothole-detection-dataset
+[D] NASA JPL AI4Mars Rover Terrain Dataset (35,000+ Images)
+    https://github.com/nasa-jpl/AI4Mars
+[E] SUN RGB-D Indoor Scene & Low-Obstacle Dataset (10,335 Images)
+    https://rgbd.cs.princeton.edu/
+[F] MS COCO 2017 Common Objects in Context (118,287 Training Images)
+    https://cocodataset.org/
+
+3. ANNOTATION, TRAINING & EDGE EXPORT TOOLS
+--------------------------------------------------------------------------------
+- Roboflow    : https://roboflow.com/
+- LabelImg    : https://github.com/HumanSignal/labelImg
+- Ultralytics : https://github.com/ultralytics/ultralytics
+- OpenCV DNN  : https://opencv.org/
+
+4. SHODH CUSTOM DATASET SCHEMA (shodh_dataset/)
+--------------------------------------------------------------------------------
+- Resolution : 640 x 480 (MJPG Front Rover Camera)
+- Format     : YOLO Normalized (<class_id> <x_center> <y_center> <width> <height>)
+- Splits     : 24 Train + 6 Val Images
+- Classes    : 0:obstacle, 1:pothole, 2:chair, 3:bottle, 4:person, 5:sample_rock
+================================================================================

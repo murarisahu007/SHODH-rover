@@ -1,0 +1,43 @@
+================================================================================
+SHODH — BILL OF MATERIALS (BOM), CALIBRATION CONSTANTS & SOURCES
+================================================================================
+
+1. COMPLETE HARDWARE BILL OF MATERIALS
+--------------------------------------------------------------------------------
+- Compute Unit       : Raspberry Pi 5 (4GB or 8GB RAM) + Active Cooler + 32GB+ MicroSD
+- Microcontroller    : Arduino Uno R3 (ATmega328P, 16MHz, 5V logic) + USB-A to USB-B Cable
+- Camera             : USB 2.0 UVC Webcam (640x480 MJPG @ 30fps, tilted downward ~25 deg)
+- Motor Driver       : L298N Dual H-Bridge DC Motor Driver Module
+- Drivetrain         : 4WD Rover Chassis + 4x DC Gear Motors (6V-12V, 150-300 RPM) + Wheels
+- Obstacle Sensors   : 3x HC-SR04 Ultrasonic Distance Sensors (Front, Left, Right)
+- Gas Sensor         : 1x MQ-2 / MQ-135 Analog Air Quality & Gas Sensor Module
+- Soil Sensor        : 1x Capacitive Soil Moisture Sensor v1.2 / v2.0 (3-pin analog)
+- Servo Controller   : 1x PCA9685 16-Channel 12-Bit I2C PWM Servo Driver (0x40 default)
+- Actuators          : 4x Servo Motors (4-DOF Arm: MG996R/SG90) + 1x Micro Servo (Soil Probe)
+- Power System       : 7.4V-11.1V Li-Ion/LiPo Battery + 1x 5V/5A Buck + 1x 5V/3A Buck + Switch
+
+2. CALIBRATED VISION & NAVIGATION CONSTANTS (rover.py)
+--------------------------------------------------------------------------------
+- Camera Resolution  : 640 x 480 (MJPG)
+- Map Canvas Size    : 480 x 480 px (Planning Grid: 240 x 240 px, A* Grid: 60 x 60 cells)
+- Homography SRC     : ((0.14, 0.36), (0.86, 0.36), (0.99, 0.98), (0.01, 0.98))
+- Homography DST     : ((0.10, 0.06), (0.90, 0.06), (0.96, 0.84), (0.04, 0.84))
+- Rover Nose Anchor  : NOSE_X = 240.0 px, NOSE_Y = 404.0 px (A* start cell: x=30, y=50)
+- Safety Clearance   : SAFE_RAD = 16.0 px on 240-grid (= 32 px visible safety ring on 480-map)
+- Tight Fallback     : TIGHT_RAD = 10.0 px on 240-grid (= 20 px tight-corridor clearance)
+- MobileNet-SSD Conf : 0.36 / sens (clamped 0.20 .. 0.72), input 300x300, scale 0.007843, mean 127.5
+- LAB + Edge Thresh  : Pothole ema_d < -22.0/sens | Obstacle ema_d > 22.0/sens or ema_c > 11.5/sens or Sobel tex > 32.0/sens
+- Arduino Serial     : 115200 baud | Telemetry interval: 150 ms | Front Ultrasonic cutoff: < 22 cm
+
+3. PRETRAINED WEIGHTS & PUBLIC DATASET SOURCES
+--------------------------------------------------------------------------------
+- MobileNet-SSD Repo : https://github.com/chuanqi305/MobileNet-SSD
+- Prototxt URL       : https://raw.githubusercontent.com/chuanqi305/MobileNet-SSD/master/voc/MobileNetSSD_deploy.prototxt
+- Caffemodel URL     : https://huggingface.co/spaces/Imran606/cds/resolve/main/MobileNetSSD_deploy.caffemodel
+- PASCAL VOC 07+12   : http://host.robots.ox.ac.uk/pascal/VOC/
+- RDD2022 Potholes   : https://github.com/sekilab/RoadDamageDetector
+- Pothole Kaggle     : https://www.kaggle.com/datasets/atulyakumar98/pothole-detection-dataset
+- NASA AI4Mars       : https://github.com/nasa-jpl/AI4Mars
+- SUN RGB-D Indoor   : https://rgbd.cs.princeton.edu/
+- MS COCO 2017       : https://cocodataset.org/
+================================================================================

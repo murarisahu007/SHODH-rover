@@ -1,0 +1,18 @@
+[Unit]
+Description=SHODH Neon AI Calibrated Rover Boot Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi
+Environment=PYTHONUNBUFFERED=1
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+ExecStartPre=/bin/sleep 3
+ExecStart=/usr/bin/python3 -u /home/pi/rover.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

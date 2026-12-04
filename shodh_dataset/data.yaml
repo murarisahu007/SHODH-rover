@@ -1,0 +1,12 @@
+path: ./shodh_dataset
+train: images/train
+val: images/val
+
+nc: 6
+names:
+  0: obstacle
+  1: pothole
+  2: chair
+  3: bottle
+  4: person
+  5: sample_rock

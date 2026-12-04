@@ -1,0 +1,44 @@
+name: SHODH Repository CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Syntax-check all Python scripts
+        run: |
+          python3 -m py_compile raspberry_pi/rover.py
+          python3 -m py_compile raspberry_pi/camera_calibration_test.py
+          python3 -m py_compile raspberry_pi/serial_monitor_test.py
+          python3 -m py_compile scripts/collect_dataset.py
+          python3 -m py_compile shodh_dataset/fetch_public_datasets.py
+          python3 -m py_compile shodh_dataset/train_shodh.py
+
+      - name: Validate JSON and shell scripts
+        run: |
+          python3 -m json.tool vercel.json > /dev/null
+          bash -n scripts/setup_pi5.sh
+          bash -n scripts/download_models.sh
+          bash -n scripts/usb_backup.sh
+
+      - name: Verify core hardware, frontend, and visual assets exist
+        run: |
+          test -s arduino/rover_uno/rover_uno.ino
+          test -s arduino/hardware_diagnostics/hardware_diagnostics.ino
+          test -s frontend/index.html
+          test -s assets/images/shodh_hero_banner.png
+          test -s assets/images/circuit_wiring_diagram.png
+          test -s assets/images/system_architecture.png

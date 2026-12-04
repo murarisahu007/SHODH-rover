@@ -1,0 +1,6 @@
+obstacle
+pothole
+chair
+bottle
+person
+sample_rock

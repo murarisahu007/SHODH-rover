@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Large model weights (download via scripts/download_models.sh)
+*.caffemodel
+*.pt
+*.onnx
+*.weights
+runs/
+
+# Arduino build outputs
+*.hex
+*.elf
+*.bin
+build/
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
