@@ -58,7 +58,7 @@ See **[docs/CIRCUIT_CONNECTIONS.md](docs/CIRCUIT_CONNECTIONS.md)** for the compl
 
 ```text
 SHODH-smart-habitat-observation-and-data-harvester/
-├── .github/                  # GitHub Actions CI + Issue/PR templates
+├── .github/                  # GitHub Actions CI
 ├── arduino/
 │   ├── rover_uno/            # Production Arduino Uno R3 firmware (.ino)
 │   └── hardware_diagnostics/ # Bench test sketch for motors, sonars & servos
@@ -78,7 +78,6 @@ SHODH-smart-habitat-observation-and-data-harvester/
 │   └── usb_backup.sh         # Largest-partition USB backup utility
 ├── shodh_dataset/            # Real dataset config, public links & YOLO/ONNX trainer
 ├── systemd/                  # rover.service & rover-cloud.service auto-boot units
-├── GITHUB_UPLOAD_GUIDE.md    # Step-by-step GitHub upgrade & Vercel publishing guide
 ├── requirements.txt          # Python dependencies
 └── vercel.json               # Zero-config Vercel routing for frontend/index.html
 ```
